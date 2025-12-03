@@ -1,0 +1,133 @@
+.app-layout {
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    background: #001529;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 40px;
+    user-select: none;
+}
+
+.menu {
+    flex: 1;
+    min-width: 0;
+    border-bottom: none;
+    background: transparent;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-icon {
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+    color: #1890ff;
+}
+
+.login-icon {
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.login-icon:hover {
+    transform: scale(1.1);
+    color: #1890ff;
+}
+
+.user-info {
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.user-info:hover {
+    opacity: 0.8;
+}
+
+.user-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-content {
+    padding: 24px;
+    min-height: calc(100vh - 134px);
+    background: #f0f2f5;
+}
+
+.app-footer {
+    text-align: center;
+    background: #001529;
+    color: #fff;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 16px;
+    }
+
+    .logo {
+        margin-right: 16px;
+        font-size: 16px;
+    }
+
+    .logo span {
+        display: none;
+    }
+
+    .user-name {
+        display: none;
+    }
+
+    .app-content {
+        padding: 16px;
+    }
+
+    .menu {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .app-header {
+        padding: 0 12px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .app-content {
+        padding: 12px;
+    }
+}
