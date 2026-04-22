@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../../store/authSlice';
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import { hashPassword } from '../../utils/helpers';
 import './Login.css';
 
 const { Title, Text, Link } = Typography;
@@ -24,9 +25,10 @@ const Login = () => {
     const handleSubmit = async () => {
         try {
             const values = await form.validateFields();
+            const hashedPassword = await hashPassword(values.password);
 
             const user = users.find(
-                u => u.email === values.email && u.password === values.password
+                u => u.email === values.email && u.password === hashedPassword
             );
 
             if (user) {
@@ -87,11 +89,6 @@ const Login = () => {
                     </Form.Item>
                 </Form>
 
-                <div className="login-footer">
-                    <Text type="secondary">Credenciais padrão:</Text>
-                    <Text code>Email: admin@loja.com</Text>
-                    <Text code>Senha: admin123</Text>
-                </div>
             </Card>
         </div>
     );

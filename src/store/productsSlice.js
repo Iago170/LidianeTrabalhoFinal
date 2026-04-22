@@ -4,10 +4,10 @@ import { createSlice } from '@reduxjs/toolkit';
 const loadProducts = () => {
     try {
         const serializedState = localStorage.getItem('products');
-        if (serializedState === null) {
-            return [];
-        }
-        return JSON.parse(serializedState);
+        if (serializedState === null) return [];
+        const parsed = JSON.parse(serializedState);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string');
     } catch (err) {
         return [];
     }
@@ -35,7 +35,7 @@ const productsSlice = createSlice({
         addProduct: (state, action) => {
             state.items.push({
                 ...action.payload,
-                id: Date.now().toString()
+                id: crypto.randomUUID()
             });
             saveProducts(state.items);
         },

@@ -2,7 +2,7 @@ import { Drawer, Form, Input, Button, message, Switch } from 'antd';
 import { useDispatch } from 'react-redux';
 import { addClient, updateClient } from '../../store/clientsSlice';
 import { useEffect, useState } from 'react';
-import { validateEmail } from '../../utils/helpers';
+import { validateEmail, sanitizeUrl } from '../../utils/helpers';
 
 const ClientDrawer = ({ visible, onClose, client }) => {
     const [form] = Form.useForm();
@@ -46,8 +46,7 @@ const ClientDrawer = ({ visible, onClose, client }) => {
     };
 
     const handleAvatarChange = (e) => {
-        const url = e.target.value;
-        setAvatarUrl(url);
+        setAvatarUrl(sanitizeUrl(e.target.value));
     };
 
     return (
@@ -109,7 +108,7 @@ const ClientDrawer = ({ visible, onClose, client }) => {
                     label="Telefone"
                     rules={[
                         { required: true, message: 'Telefone é obrigatório' },
-                        { pattern: /^[0-9\s\-\(\)]+$/, message: 'Telefone inválido' }
+                        { pattern: /^\(?\d{2}\)?[\s\-]?\d{4,5}[\s\-]?\d{4}$/, message: 'Telefone inválido. Use o formato (11) 98765-4321' }
                     ]}
                 >
                     <Input placeholder="(11) 98765-4321" />

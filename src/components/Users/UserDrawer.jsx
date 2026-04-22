@@ -2,7 +2,7 @@ import { Drawer, Form, Input, Button, message, Select } from 'antd';
 import { useDispatch, useSelector } from 'react-redux';
 import { addUser, updateUser } from '../../store/usersSlice';
 import { useEffect, useState } from 'react';
-import { validateEmail } from '../../utils/helpers';
+import { validateEmail, sanitizeUrl, hashPassword } from '../../utils/helpers';
 
 const { Option } = Select;
 
@@ -27,7 +27,6 @@ const UserDrawer = ({ visible, onClose, user }) => {
         try {
             const values = await form.validateFields();
 
-            // Verificar se email já existe (exceto para o usuário atual em edição)
             const emailExists = users.some(
                 u => u.email === values.email && u.id !== user?.id
             );
@@ -42,6 +41,12 @@ const UserDrawer = ({ visible, onClose, user }) => {
                 photo: photoUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${values.name}`,
                 id: user?.id
             };
+
+            if (values.password) {
+                userData.password = await hashPassword(values.password);
+            } else if (user) {
+                userData.password = user.password;
+            }
 
             if (user) {
                 dispatch(updateUser(userData));
@@ -60,8 +65,7 @@ const UserDrawer = ({ visible, onClose, user }) => {
     };
 
     const handlePhotoChange = (e) => {
-        const url = e.target.value;
-        setPhotoUrl(url);
+        setPhotoUrl(sanitizeUrl(e.target.value));
     };
 
     return (
@@ -122,8 +126,17 @@ const UserDrawer = ({ visible, onClose, user }) => {
                     name="password"
                     label="Senha"
                     rules={[
-                        { required: !user, message: 'Senha é obrigatória' },
-                        { min: 6, message: 'Senha deve ter no mínimo 6 caracteres' }
+                        {
+                            validator: (_, value) => {
+                                if (!value && user) return Promise.resolve();
+                                if (!value) return Promise.reject(new Error('Senha é obrigatória'));
+                                if (value.length < 8) return Promise.reject(new Error('Mínimo 8 caracteres'));
+                                if (!/[A-Z]/.test(value)) return Promise.reject(new Error('Precisa de letra maiúscula'));
+                                if (!/[0-9]/.test(value)) return Promise.reject(new Error('Precisa de número'));
+                                if (!/[^A-Za-z0-9]/.test(value)) return Promise.reject(new Error('Precisa de caractere especial'));
+                                return Promise.resolve();
+                            }
+                        }
                     ]}
                 >
                     <Input.Password placeholder={user ? 'Deixe em branco para manter' : 'Digite a senha'} />

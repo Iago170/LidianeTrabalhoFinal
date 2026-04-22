@@ -3,6 +3,7 @@ import { UploadOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
 import { addProduct, updateProduct } from '../../store/productsSlice';
 import { useEffect, useState } from 'react';
+import { sanitizeUrl } from '../../utils/helpers';
 
 const ProductDrawer = ({ visible, onClose, product }) => {
     const [form] = Form.useForm();
@@ -45,8 +46,7 @@ const ProductDrawer = ({ visible, onClose, product }) => {
     };
 
     const handleImageChange = (e) => {
-        const url = e.target.value;
-        setImageUrl(url);
+        setImageUrl(sanitizeUrl(e.target.value));
     };
 
     return (

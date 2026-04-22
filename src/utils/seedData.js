@@ -89,7 +89,8 @@ export const seedUsers = [
         id: '1',
         name: 'Admin',
         email: 'admin@loja.com',
-        password: 'admin123',
+        // SHA-256 of "admin123"
+        password: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',
         role: 'admin',
         photo: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Admin'
     },
@@ -97,7 +98,8 @@ export const seedUsers = [
         id: '2',
         name: 'Usuario Teste',
         email: 'usuario@loja.com',
-        password: 'user123',
+        // SHA-256 of "user123"
+        password: 'e606e38b0d8c19b24cf0ee3808183162ea7cd63ff7912dbb22b5e803286b4446',
         role: 'user',
         photo: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Usuario'
     }
@@ -120,7 +122,6 @@ export const seedDatabase = () => {
         localStorage.setItem('users', JSON.stringify(seedUsers));
     }
 
-    console.log('✅ Dados de exemplo carregados com sucesso!');
 };
 
 /**
@@ -134,7 +135,6 @@ export const clearDatabase = () => {
     localStorage.removeItem('authState');
     localStorage.removeItem('theme');
 
-    console.log('🗑️ Todos os dados foram removidos!');
 };
 
 /**
@@ -144,5 +144,4 @@ export const resetDatabase = () => {
     clearDatabase();
     seedDatabase();
 
-    console.log('🔄 Banco de dados resetado para o padrão!');
 };
