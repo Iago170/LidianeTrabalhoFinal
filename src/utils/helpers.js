@@ -1,10 +1,8 @@
-// Validação de email
 export const validateEmail = (email) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
 };
 
-// Formatar preço em reais
 export const formatPrice = (price) => {
     return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
@@ -12,12 +10,29 @@ export const formatPrice = (price) => {
     }).format(price);
 };
 
-// Formatar data
 export const formatDate = (date) => {
     return new Intl.DateTimeFormat('pt-BR').format(new Date(date));
 };
 
-// Gerar ID único
-export const generateId = () => {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+export const generateId = () => crypto.randomUUID();
+
+export const hashPassword = async (password) => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+};
+
+// Rejeita qualquer protocolo que não seja http(s) para evitar XSS via javascript:/data:
+export const sanitizeUrl = (url) => {
+    if (!url) return '';
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+        return url;
+    } catch {
+        return '';
+    }
 };

@@ -4,10 +4,10 @@ import { createSlice } from '@reduxjs/toolkit';
 const loadCart = () => {
     try {
         const serializedState = localStorage.getItem('cart');
-        if (serializedState === null) {
-            return [];
-        }
-        return JSON.parse(serializedState);
+        if (serializedState === null) return [];
+        const parsed = JSON.parse(serializedState);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && typeof item.id === 'string' && typeof item.quantity === 'number');
     } catch (err) {
         return [];
     }

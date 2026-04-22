@@ -36,7 +36,9 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         login: (state, action) => {
-            state.user = action.payload;
+            // Strip password before storing in state/LocalStorage
+            const { password: _pw, ...safeUser } = action.payload;
+            state.user = safeUser;
             state.isAuthenticated = true;
             saveState(state);
         },

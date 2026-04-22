@@ -4,10 +4,10 @@ import { createSlice } from '@reduxjs/toolkit';
 const loadClients = () => {
     try {
         const serializedState = localStorage.getItem('clients');
-        if (serializedState === null) {
-            return [];
-        }
-        return JSON.parse(serializedState);
+        if (serializedState === null) return [];
+        const parsed = JSON.parse(serializedState);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string');
     } catch (err) {
         return [];
     }
@@ -34,7 +34,7 @@ const clientsSlice = createSlice({
         addClient: (state, action) => {
             state.items.push({
                 ...action.payload,
-                id: Date.now().toString()
+                id: crypto.randomUUID()
             });
             saveClients(state.items);
         },
